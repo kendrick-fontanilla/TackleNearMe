@@ -36,37 +36,84 @@ const Sidebar = ({ role }) => {
     }
   };
 
+  // Get menu items
+  const menuItems = getMenuItems();
+
+  // Styles
+  const sidebarStyle = {
+    width: '250px',
+    height: '100vh',
+    backgroundColor: '#1e3c72',
+    color: 'white',
+    position: 'fixed',
+    left: 0,
+    top: 0,
+    display: 'flex',
+    flexDirection: 'column'
+  };
+
+  const headerStyle = {
+    padding: '20px',
+    borderBottom: '1px solid #2c3e50'
+  };
+
+  const userInfoStyle = {
+    padding: '20px',
+    display: 'flex',
+    alignItems: 'center'
+  };
+
+  const avatarStyle = {
+    width: '40px',
+    height: '40px',
+    backgroundColor: '#4CAF50',
+    borderRadius: '50%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: '10px',
+    fontSize: '20px'
+  };
+
+  const navStyle = {
+    flex: 1,
+    padding: '20px 0'
+  };
+
+  const linkStyle = {
+    display: 'flex',
+    alignItems: 'center',
+    padding: '12px 20px',
+    color: 'white',
+    textDecoration: 'none',
+    transition: 'background-color 0.3s'
+  };
+
+  const footerStyle = {
+    padding: '20px'
+  };
+
+  const logoutButtonStyle = {
+    width: '100%',
+    padding: '10px',
+    backgroundColor: '#e74c3c',
+    color: 'white',
+    border: 'none',
+    borderRadius: '5px',
+    cursor: 'pointer'
+  };
+
   return (
-    <div style={{
-      width: '250px',
-      height: '100vh',
-      backgroundColor: '#1e3c72',
-      color: 'white',
-      position: 'fixed',
-      left: 0,
-      top: 0,
-      display: 'flex',
-      flexDirection: 'column'
-    }}>
-      <div style={{ padding: '20px', borderBottom: '1px solid #2c3e50' }}>
+    <div style={sidebarStyle}>
+      <div style={headerStyle}>
         <h2 style={{ margin: 0, color: '#4CAF50' }}>TackleNearMe</h2>
         <p style={{ margin: '5px 0 0', fontSize: '12px', color: '#95a5a6' }}>
           {role?.toUpperCase()}
         </p>
       </div>
 
-      <div style={{ padding: '20px', display: 'flex', alignItems: 'center' }}>
-        <div style={{
-          width: '40px',
-          height: '40px',
-          backgroundColor: '#4CAF50',
-          borderRadius: '50%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          marginRight: '10px',
-          fontSize: '20px'
-        }}>
+      <div style={userInfoStyle}>
+        <div style={avatarStyle}>
           {user?.name?.charAt(0).toUpperCase()}
         </div>
         <div>
@@ -75,18 +122,16 @@ const Sidebar = ({ role }) => {
         </div>
       </div>
 
-      <nav style={{ flex: 1, padding: '20px 0' }}>
+      <nav style={navStyle}>
         <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-          {getMenuItems().map((item, index) => (
+          {menuItems.map((item, index) => (
             <li key={index}>
-              <Link to={item.path} style={{
-                display: 'flex',
-                alignItems: 'center',
-                padding: '12px 20px',
-                color: 'white',
-                textDecoration: 'none',
-                transition: 'background-color 0.3s'
-              }}>
+              <Link 
+                to={item.path} 
+                style={linkStyle}
+                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#2c3e50'}
+                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+              >
                 <span style={{ marginRight: '10px', width: '24px' }}>{item.icon}</span>
                 <span>{item.label}</span>
               </Link>
@@ -95,16 +140,8 @@ const Sidebar = ({ role }) => {
         </ul>
       </nav>
 
-      <div style={{ padding: '20px' }}>
-        <button onClick={handleLogout} style={{
-          width: '100%',
-          padding: '10px',
-          backgroundColor: '#e74c3c',
-          color: 'white',
-          border: 'none',
-          borderRadius: '5px',
-          cursor: 'pointer'
-        }}>
+      <div style={footerStyle}>
+        <button onClick={handleLogout} style={logoutButtonStyle}>
           🚪 Logout
         </button>
       </div>

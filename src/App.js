@@ -1,31 +1,56 @@
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import './styles/global.css';
+
+// Components
+import LoadingSpinner from './components/common/LoadingSpinner';
+import ProtectedRoute from './components/common/ProtectedRoute';
 
 // Pages
 import Login from './pages/Login';
 import Register from './pages/Register';
 
-// Dashboards
+// Admin Components
 import AdminDashboard from './components/admin/AdminDashboard';
+import UserManagement from './components/admin/UserManagement';
+import ProductOverview from './components/admin/ProductOverview';
+import Reports from './components/admin/Reports';
+
+// Seller Components
 import SellerDashboard from './components/seller/SellerDashboard';
-import CustomerDashboard from './components/customer/CustomerDashboard';
 import ProductManagement from './components/seller/ProductManagement';
 import OrderManagement from './components/seller/OrderManagement';
-import './styles/global.css';import './styles/global.css';
 
-// Protected Route
-import ProtectedRoute from './components/common/ProtectedRoute';
+// Customer Components
+import CustomerDashboard from './components/customer/CustomerDashboard';
+import Shop from './components/customer/Shop';
+import Cart from './components/customer/Cart';
 
 function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate checking authentication
+    const checkAuth = setTimeout(() => {
+      setLoading(false);
+    }, 500);
+
+    return () => clearTimeout(checkAuth);
+  }, []);
+
+  if (loading) {
+    return <LoadingSpinner />;
+  }
+
   return (
     <Router>
       <div className="App">
         <Routes>
-
-          {/* Public Routes */}
+          {/* ===== PUBLIC ROUTES ===== */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
 
-          {/* Admin */}
+          {/* ===== ADMIN ROUTES ===== */}
           <Route
             path="/admin/dashboard"
             element={
@@ -34,8 +59,32 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/admin/users"
+            element={
+              <ProtectedRoute allowedRole="admin">
+                <UserManagement />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/products"
+            element={
+              <ProtectedRoute allowedRole="admin">
+                <ProductOverview />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/reports"
+            element={
+              <ProtectedRoute allowedRole="admin">
+                <Reports />
+              </ProtectedRoute>
+            }
+          />
 
-          {/* Seller */}
+          {/* ===== SELLER ROUTES ===== */}
           <Route
             path="/seller/dashboard"
             element={
@@ -44,7 +93,6 @@ function App() {
               </ProtectedRoute>
             }
           />
-
           <Route
             path="/seller/products"
             element={
@@ -53,7 +101,6 @@ function App() {
               </ProtectedRoute>
             }
           />
-
           <Route
             path="/seller/orders"
             element={
@@ -63,7 +110,7 @@ function App() {
             }
           />
 
-          {/* Customer */}
+          {/* ===== CUSTOMER ROUTES ===== */}
           <Route
             path="/customer/dashboard"
             element={
@@ -72,11 +119,26 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/customer/shop"
+            element={
+              <ProtectedRoute allowedRole="customer">
+                <Shop />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/customer/cart"
+            element={
+              <ProtectedRoute allowedRole="customer">
+                <Cart />
+              </ProtectedRoute>
+            }
+          />
 
-          {/* Redirect */}
-          <Route path="/" element={<Navigate to="/login" />} />
-          <Route path="*" element={<Navigate to="/login" />} />
-
+          {/* ===== REDIRECT ROUTES ===== */}
+          <Route path="/" element={<Navigate to="/login" replace />} />
+          <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </div>
     </Router>
